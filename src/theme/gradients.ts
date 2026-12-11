@@ -22,7 +22,7 @@ export const lightGradients: ThemeGradients = {
 };
 
 export const darkGradients: ThemeGradients = {
-  header: [palette.black800, palette.black],
+  header: [palette.royal800, palette.navy800],
   accent: [palette.sky600, palette.royal700],
   ocean: [palette.blue600, palette.navy800],
   night: [palette.black700, palette.black],
