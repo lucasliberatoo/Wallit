@@ -22,10 +22,10 @@ export const lightGradients: ThemeGradients = {
 };
 
 export const darkGradients: ThemeGradients = {
-  header: [palette.royal800, palette.navy800],
+  header: [palette.black800, palette.black],
   accent: [palette.sky600, palette.royal700],
   ocean: [palette.blue600, palette.navy800],
-  night: [palette.navy700, palette.navy950],
+  night: [palette.black700, palette.black],
 };
 
 /** User-selectable card looks: the same in both color schemes (they depict physical cards). */
