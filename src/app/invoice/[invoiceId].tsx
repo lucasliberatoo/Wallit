@@ -223,7 +223,7 @@ export default function InvoiceScreen() {
           <View style={styles.section}>
             <TextField
               label="Buscar"
-              placeholder="Estabelecimento, pessoa ou categoria"
+              placeholder="Estabelecimento, pessoa, categoria ou valor"
               value={search}
               onChangeText={setSearch}
               trailing={<Search size={18} color={colors.textMuted} />}

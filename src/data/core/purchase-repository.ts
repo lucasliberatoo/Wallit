@@ -1,4 +1,4 @@
-import { type Card, formatBRL, type Invoice, type Purchase } from '../../domain';
+import { type Card, formatBRL, installmentAmounts, type Invoice, matchesMoneySearch, type Purchase } from '../../domain';
 import { AppError } from '../errors';
 import type { CreatePurchaseInput } from '../models';
 import type { PurchaseRepository } from '../repositories';
@@ -185,7 +185,17 @@ export function createPurchaseRepository(store: Store): PurchaseRepository {
               p.buyerMemberId === filters.memberId ||
               store.db.shares.some((s) => s.purchaseId === p.id && s.memberId === filters.memberId),
           )
-          .filter((p) => !term || normalize(`${p.merchant} ${p.statementName ?? ''} ${p.note ?? ''}`).includes(term))
+          .filter(
+            (p) =>
+              !term ||
+              normalize(`${p.merchant} ${p.statementName ?? ''} ${p.note ?? ''}`).includes(term) ||
+              // Search by value: total, an installment, or someone's share.
+              matchesMoneySearch(filters.search ?? '', [
+                p.totalCents,
+                ...installmentAmounts(p.totalCents, p.installmentCount),
+                ...store.db.shares.filter((s) => s.purchaseId === p.id).map((s) => s.amountCents),
+              ]),
+          )
           .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt))
           .map((p) => purchaseListItem(store, p));
       }),

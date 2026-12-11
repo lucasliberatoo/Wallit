@@ -108,6 +108,31 @@ describe('mock backend (end-to-end business rules)', () => {
     expect(updated.balances.find((b) => b.memberId === lucas.memberId)!.status).toBe('paid');
   });
 
+  it('searches purchases by value: total, installment or share', async () => {
+    const { repos, familyId, byName, principal, category } = await setup();
+    const created = await repos.purchases.create({
+      familyId,
+      cardId: principal.card.id,
+      merchant: 'Loja de teste',
+      totalCents: 77777,
+      date: '2026-10-01',
+      categoryId: category.id,
+      buyerMemberId: byName('Lucas').id,
+      installmentCount: 3,
+      shares: [
+        { memberId: byName('Lucas').id, amountCents: 44444 },
+        { memberId: byName('Maria').id, amountCents: 33333 },
+      ],
+    });
+    const idsFor = async (search: string) =>
+      (await repos.purchases.search(familyId, { search })).map((r) => r.purchase.id);
+    expect(await idsFor('777,77')).toContain(created.purchase.id);
+    expect(await idsFor('777')).toContain(created.purchase.id);
+    expect(await idsFor('R$ 259,27')).toContain(created.purchase.id);
+    expect(await idsFor('444,44')).toContain(created.purchase.id);
+    expect(await idsFor('777,78')).not.toContain(created.purchase.id);
+  });
+
   it('records edits in the audit history', async () => {
     const { repos, familyId } = await setup();
     const [item] = await repos.purchases.search(familyId, { search: 'Mercado Três Amigos' });

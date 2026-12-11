@@ -57,6 +57,12 @@ describe('a member’s own invoice', () => {
 
     const line = details.lines.find((l) => l.purchase.id === created.purchase.id)!;
     expect(memberShareCents(line, maria.id) + memberShareCents(line, lucas.id)).toBe(line.installment.amountCents);
+
+    // Searching by value finds the line by its installment or the purchase total.
+    expect(filterLines(details.lines, '300,01').map((l) => l.purchase.id)).toContain(created.purchase.id);
+    expect(filterLines(details.lines, String(line.installment.amountCents / 100).replace('.', ',')).map((l) => l.purchase.id)).toContain(
+      created.purchase.id,
+    );
   });
 
   it('explains the part as a percentage of the installment', () => {

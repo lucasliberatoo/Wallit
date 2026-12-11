@@ -278,7 +278,7 @@ function PayoffEditor({
           </View>
         ) : (
           <View style={styles.body}>
-            <TextField label="Buscar compra" placeholder="Ex.: geladeira" value={search} onChangeText={setSearch} />
+            <TextField label="Buscar compra" placeholder="Ex.: geladeira ou 150,00" value={search} onChangeText={setSearch} />
             {results.length === 0 ? (
               <AppText variant="caption" color="textMuted">
                 {found.isLoading ? 'Buscando…' : 'Nenhuma compra parcelada encontrada neste cartão.'}

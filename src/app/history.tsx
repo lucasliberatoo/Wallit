@@ -72,7 +72,7 @@ export default function HistoryScreen() {
           <View style={styles.section}>
             <TextField
               label="Buscar"
-              placeholder="Estabelecimento, nome na fatura ou observação"
+              placeholder="Estabelecimento, observação ou valor (ex.: 59,90)"
               value={search}
               onChangeText={setSearch}
               trailing={<Search size={18} color={colors.textMuted} />}

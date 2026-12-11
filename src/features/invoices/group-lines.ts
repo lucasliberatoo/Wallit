@@ -1,5 +1,5 @@
 import type { InvoiceLine } from '@/data';
-import { sumCents } from '@/domain';
+import { matchesMoneySearch, sumCents } from '@/domain';
 import { formatLongDate } from '@/utils/dates';
 
 export type GroupBy = 'date' | 'category';
@@ -18,18 +18,25 @@ export function normalizeText(text: string): string {
 export function filterLines(lines: InvoiceLine[], search: string): InvoiceLine[] {
   const term = normalizeText(search.trim());
   if (!term) return lines;
-  return lines.filter((line) =>
-    normalizeText(
-      [
-        line.purchase.merchant,
-        line.purchase.statementName,
-        line.category?.name,
-        line.buyer.displayName,
-        ...line.shares.map((s) => s.member.displayName),
-      ]
-        .filter(Boolean)
-        .join(' '),
-    ).includes(term),
+  return lines.filter(
+    (line) =>
+      normalizeText(
+        [
+          line.purchase.merchant,
+          line.purchase.statementName,
+          line.category?.name,
+          line.buyer.displayName,
+          ...line.shares.map((s) => s.member.displayName),
+        ]
+          .filter(Boolean)
+          .join(' '),
+      ).includes(term) ||
+      // Search by value: this installment, the purchase total, or a share.
+      matchesMoneySearch(search, [
+        line.installment.amountCents,
+        line.purchase.totalCents,
+        ...line.shares.map((s) => s.amountCents),
+      ]),
   );
 }
 
