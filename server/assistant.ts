@@ -227,11 +227,11 @@ const TOOLS: Tool[] = [
   },
   {
     name: 'buscar_compras',
-    description: 'Busca compras por texto (loja), pessoa, cartão, categoria e período. Retorna até 40.',
+    description: 'Busca compras por texto (loja), valor, pessoa, cartão, categoria e período. Retorna até 40.',
     parameters: {
       type: 'object',
       properties: {
-        texto: { type: 'string', description: 'parte do nome da loja' },
+        texto: { type: 'string', description: 'parte do nome da loja, ou um valor como "59,90" para buscar pelo total, parcela ou parte de alguém' },
         pessoaId: { type: 'string', description: 'id do membro que comprou ou paga parte' },
         cartaoId: { type: 'string' },
         categoriaId: { type: 'string' },

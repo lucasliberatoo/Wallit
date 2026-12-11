@@ -1,4 +1,12 @@
-import { allocateProportionally, formatBRL, parseMoneyInput, splitEvenly, sumCents } from '../money';
+import {
+  allocateProportionally,
+  formatBRL,
+  matchesMoneySearch,
+  parseMoneyInput,
+  parseMoneySearch,
+  splitEvenly,
+  sumCents,
+} from '../money';
 
 describe('money', () => {
   it('formats BRL with thousands separator', () => {
@@ -15,6 +23,28 @@ describe('money', () => {
     expect(parseMoneyInput('1')).toBe(1);
     expect(parseMoneyInput('12000')).toBe(12000);
     expect(parseMoneyInput('R$ 1.200,50')).toBe(120050);
+  });
+
+  it('parses a search term typed as money', () => {
+    expect(parseMoneySearch('50')).toEqual({ cents: null, reais: 50 });
+    expect(parseMoneySearch('R$ 50')).toEqual({ cents: null, reais: 50 });
+    expect(parseMoneySearch('59,90')).toEqual({ cents: 5990, reais: 59 });
+    expect(parseMoneySearch('59,9')).toEqual({ cents: 5990, reais: 59 });
+    expect(parseMoneySearch('1.200,50')).toEqual({ cents: 120050, reais: 1200 });
+    expect(parseMoneySearch('1.200')).toEqual({ cents: null, reais: 1200 });
+    expect(parseMoneySearch('59.90')).toEqual({ cents: 5990, reais: 59 });
+    expect(parseMoneySearch('Mercado 50')).toBeNull();
+    expect(parseMoneySearch('50 reais')).toBeNull();
+    expect(parseMoneySearch('')).toBeNull();
+  });
+
+  it('matches a money search exactly with centavos, by whole reais without', () => {
+    expect(matchesMoneySearch('59,90', [5990])).toBe(true);
+    expect(matchesMoneySearch('59,90', [5991])).toBe(false);
+    expect(matchesMoneySearch('50', [5000, 12345])).toBe(true);
+    expect(matchesMoneySearch('50', [5090])).toBe(true);
+    expect(matchesMoneySearch('50', [50000])).toBe(false);
+    expect(matchesMoneySearch('mercado', [5000])).toBe(false);
   });
 
   it('splits evenly with leftover cents on the first parts', () => {
