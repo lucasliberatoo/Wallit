@@ -1,5 +1,15 @@
 /** Brand palette. Change here to refine the identity everywhere. */
 export const palette = {
+  /** True-black dark scheme (iOS-style neutrals, no navy tint). */
+  black: '#000000',
+  black900: '#0A0A0A',
+  black850: '#111111',
+  black800: '#1C1C1E',
+  black700: '#2C2C2E',
+  black600: '#3A3A3C',
+  neutral100: '#F5F5F7',
+  neutral300: '#AEAEB2',
+  neutral400: '#8E8E93',
   navy950: '#060E26',
   navy925: '#0A1330',
   navy900: '#071538',
@@ -157,16 +167,16 @@ export const lightColors: ThemeColors = {
 };
 
 export const darkColors: ThemeColors = {
-  background: palette.navy925,
-  surface: palette.navy850,
-  surfaceMuted: palette.navy825,
-  surfaceRaised: palette.navy720,
-  border: palette.navy750,
-  borderStrong: palette.navy650,
+  background: palette.black,
+  surface: palette.black850,
+  surfaceMuted: palette.black800,
+  surfaceRaised: palette.black700,
+  border: palette.black700,
+  borderStrong: palette.black600,
 
-  text: palette.mist100,
-  textSecondary: palette.mist300,
-  textMuted: palette.mist400,
+  text: palette.neutral100,
+  textSecondary: palette.neutral300,
+  textMuted: palette.neutral400,
   textOnDark: palette.white,
   textOnDarkSecondary: 'rgba(255,255,255,0.78)',
   textOnAccent: palette.white,
@@ -190,15 +200,15 @@ export const darkColors: ThemeColors = {
   warningSoft: 'rgba(253,176,34,0.16)',
   info: palette.blue300,
   infoSoft: 'rgba(91,141,255,0.18)',
-  neutralStrong: palette.mist300,
-  onNeutralStrong: palette.navy925,
+  neutralStrong: palette.neutral100,
+  onNeutralStrong: palette.black,
 
   headerText: palette.white,
   headerTextSecondary: 'rgba(255,255,255,0.82)',
   headerGlass: 'rgba(255,255,255,0.14)',
 
-  tabBar: palette.navy825,
-  overlay: 'rgba(2,6,18,0.6)',
+  tabBar: palette.black900,
+  overlay: 'rgba(0,0,0,0.6)',
   shadow: '#000000',
 };
 

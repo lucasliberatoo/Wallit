@@ -30,9 +30,9 @@ const light: Palette = {
 };
 
 const dark: Palette = {
-  background: '#111A33',
-  text: '#F5F7FB',
-  muted: '#98A2B3',
+  background: '#000000',
+  text: '#F5F5F7',
+  muted: '#8E8E93',
   brand: '#84ADFF',
   success: '#47CD89',
   warning: '#FDB022',
