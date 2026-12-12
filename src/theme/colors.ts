@@ -192,8 +192,8 @@ export const darkColors: ThemeColors = {
   highlight: palette.royal600,
   highlightSoft: 'rgba(21,94,239,0.14)',
 
-  success: palette.green600,
-  successSoft: 'rgba(7,148,85,0.16)',
+  success: '#30D158',
+  successSoft: 'rgba(48,209,88,0.16)',
   danger: palette.red600,
   dangerSoft: 'rgba(217,45,32,0.16)',
   warning: palette.amber600,
