@@ -33,9 +33,9 @@ const dark: Palette = {
   background: '#000000',
   text: '#F5F5F7',
   muted: '#8E8E93',
-  brand: '#5B8DEF',
-  success: '#3FA46A',
-  warning: '#D9A441',
+  brand: '#155EEF',
+  success: '#079455',
+  warning: '#B54708',
   button: '#2970FF',
   onButton: '#FFFFFF',
 };
